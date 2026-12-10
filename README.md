@@ -32,7 +32,7 @@ Developed as a collaborative academic project for CS314 – Web Application Deve
 ### 1. Install Django
 
 ```bash
-pip install django
+pip install -r requirements.txt
 ```
 
 ### 2. Navigate to the project directory
