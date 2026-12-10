@@ -1,0 +1,13 @@
+services:
+  web:
+    build:
+      context: .
+    container_name: jjevents
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/eventmanagement
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY first}
+      DJANGO_DEBUG: "True"

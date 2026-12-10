@@ -1,0 +1,77 @@
+{% extends 'events/basic.html' %}
+
+{% block title %}SignUp in | {% endblock %}
+
+
+{% block css %}  
+<style>
+
+
+.btn {
+    --bs-btn-padding-x: 3.75rem;
+    /* padding-top: 16px; */
+    height: 55px;
+  
+    width: 98px;
+}
+
+.ml-2, .mx-2 {
+    margin-left: 14.5rem !important;
+    margin-top: -7px;
+    margin-bottom: 13px;
+    padding-top: 11px;
+}
+</style>
+{% endblock  %}
+{% block body %}
+{% load static %}
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg border-0 rounded-lg">
+        <div class="card-header bg-dark text-white text-center">
+          <h3 class="mb-0">Login</h3>
+        </div>
+        <div class="card-body p-4">
+          <form method="POST" action=".">
+          {% csrf_token %} 
+            <div class="mb-4">
+              <label for="username" class="form-label">UserName</label>
+              <input
+                type="text"
+                class="form-control"
+                id="username"
+                name="username"
+                required
+              />
+            </div>
+            <div class="mb-4">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                required
+              />
+            </div>
+        
+        </div>
+
+    {% if form.errors %}
+        {% for field in form %}
+            {% for error in field.errors %} 
+                <div class="mb-5 p-4 rounded-xl bg-red-300 text-black">
+                    <p>{{ error|escape }}</p>
+                </div>
+            {% endfor %}
+        {% endfor %}
+    {% endif %}
+
+    <button class="btn btn-primary text-black mx-2">Log in</button>
+</form>
+   </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

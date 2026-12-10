@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+ 
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+
+    <title>{% block title%} J&J Events{% endblock %}</title>
+     <style>
+         .mb-sm-0, .my-sm-0 {
+        margin-bottom: 0 !important;
+        width: 82px;
+    }
+      </style>
+      {% block css %}
+      <style>
+         .mb-sm-0, .my-sm-0 {
+        margin-bottom: 0 !important;
+        width: 82px;
+    }
+      </style>
+       {% endblock %}
+  
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" href="/events/"> J&J Events</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item active">
+        <a class="nav-link" href="/events/">Home <span class="sr-only">(current)</span></a>
+      </li>
+    
+
+       <li class="nav-item">
+        <a class="nav-link" href="/events/booking/">Booking</a>
+      </li> 
+
+      <li class="nav-item">
+        <a class="nav-link" href="/events/contact/">Contact Us</a>
+      </li>
+
+
+    </ul>
+  
+        <div class="col-auto">
+     <a href="/events/login/" class="btn btn-secondary mx-6 p-3 ">Login  </a>
+      <a href="/events/signup/" class=" btn btn-secondary mx-6 p-3 ">Sign up</a>
+      </div>
+
+  </div>
+</nav>
+  {% block body %} {% endblock %}
+
+   
+  </body>
+</html>

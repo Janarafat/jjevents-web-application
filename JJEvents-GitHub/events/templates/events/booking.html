@@ -1,0 +1,99 @@
+{% extends 'events/basic.html' %}
+<title>{% block title%}Booking {% endblock %}</title>
+{% block css %}  
+<style>
+button, input, optgroup, select, textarea {
+    
+    width: 289px;
+    height: 46px;
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+}
+      </style>
+{% endblock %}
+
+
+{% block body %}
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <!-- Increase width for the contact form -->
+      <div class="card shadow-lg border-0 rounded-lg">
+        <div class="card-header bg-dark text-white text-center">
+          <h3 class="mb-0">Booking</h3>
+        </div>
+        <div class="card-body p-4">
+          <p class="text-center mb-4">
+            BOOK YOUR TICKETS NOW 
+          </p>
+
+          <!--Book Form -->
+          <form
+            method="POST"
+            action=""
+            enctype="multipart/form-data"
+          > {% csrf_token %}
+            <!-- Full Name -->
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name *</label>
+              <input
+                type="text"
+                class="form-control"
+                id="full_name"
+                name="full_name"
+                required
+              />
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email *</label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                required
+              />
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone</label>
+              <input type="text" class="form-control" id="phone" name="phone" />
+            </div>
+
+           <div class="mb-3">
+              <label for="event_name" class="form-label"></label>
+              <select class="form-select" id="event_name" name="event_name" required>
+                <option value="" disabled selected>Select the Event</option>
+                {% for event in events %}
+                  <option value="{{ event.id }}">{{ event.event_name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Message Text Area -->
+            <div class="mb-3">
+              <label for="message" class="form-label">Your Message *</label>
+              <textarea
+                class="form-control"
+                id="message"
+                name="message"
+                rows="6"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              Book Now
+            </button>
+          </form>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
