@@ -32,6 +32,7 @@ Developed as a collaborative academic project for CS314 – Web Application Deve
 ### 1. Install Django
 
 ```bash
+cd JJEvents-GitHub
 pip install -r requirements.txt
 ```
 
@@ -84,3 +85,7 @@ Both contributors collaborated on frontend design, Django backend development, a
 ## Project Status
 
 This application was developed for educational purposes. It is an academic prototype and has not undergone a formal security assessment or production-readiness review.
+
+## Project Limitations
+
+This is an academic development prototype, not a production-ready application. The original database and uploaded media are excluded for privacy. Sample event data must be recreated locally. The PHP contact functionality requires additional configuration, and the current repository has not been fully tested.
